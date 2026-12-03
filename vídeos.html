@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<title>TRAVA390 | Biblioteca de Vídeos</title>
+<style>
+:root{--bg:#f3f6f4;--panel:#fff;--ink:#17231e;--muted:#66756d;--line:#dce5df;--green:#176b4b;--lime:#b8ed65;--dark:#10251f;--red:#a83b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--dark);color:white;padding:22px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:850;letter-spacing:.04em}.brand span{color:var(--lime)}header small{display:block;color:#c4d3ca;font-size:12px;letter-spacing:.12em}
+main{max-width:1100px;margin:26px auto;padding:0 18px 50px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:20px}.intro h1{font-size:clamp(25px,4vw,34px);margin:0 0 5px}.intro p{margin:0;color:var(--muted)}
+.notice{background:#edf6ef;border:1px solid #cfe2d4;border-radius:12px;padding:12px 14px;color:#315943;margin:16px 0 22px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.4fr);gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #142b1c0a}.panel h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd8cf;border-radius:9px;background:white;color:var(--ink);font:inherit}textarea{min-height:82px;resize:vertical}
+input[type=file]{padding:9px;background:#f8faf8}button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#eaf1ec;color:#214d38}.danger{background:#fff0f0;color:var(--red)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.preview{background:#0d1712;border-radius:12px;min-height:190px;display:grid;place-items:center;overflow:hidden;color:#d9e4dc;margin-top:12px}.preview video{display:block;width:100%;max-height:340px;background:#000}.preview .empty{text-align:center;padding:30px;color:#c6d2ca}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.filters input{flex:1;min-width:160px}.filters select{width:auto;min-width:145px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.exercise{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}.thumb{height:125px;background:#14251d;display:grid;place-items:center;color:#c6d8cb}.thumb video{width:100%;height:100%;object-fit:cover}.exercise-body{padding:12px}.exercise h3{font-size:16px;margin:0 0 4px}.tag{display:inline-block;background:#edf5ef;color:#286044;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700}.exercise p{font-size:13px;color:var(--muted);margin:8px 0}.exercise .actions button{padding:8px 10px;font-size:12px}
+.empty-list{padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd8cf;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{margin-top:18px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TRAVA<span>390</span></div><small>INTELIGÊNCIA QUE MOVIMENTA RESULTADOS</small></div><div>Biblioteca de exercícios</div></header>
+<main>
+<section class="intro"><div><h1>TRAVA390 VÍDEOS</h1><p>Cadastre demonstrações e organize os exercícios da sua biblioteca.</p></div></section>
+<div class="notice"><strong>Versão demonstrativa:</strong> os vídeos selecionados são pré-visualizados neste navegador. O armazenamento permanente e o compartilhamento entre profissionais e alunos serão ativados na integração com o Supabase.</div>
+<div class="layout">
+<section class="panel">
+<h2 id="formTitle">Adicionar exercício</h2>
+<form id="exerciseForm">
+<label for="name">Nome do exercício *</label><input id="name" required maxlength="90" placeholder="Ex.: Abdominal tradicional">
+<label for="group">Grupo muscular</label>
+<select id="group"><option>Abdômen</option><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Quadríceps</option><option>Posterior de coxa</option><option>Glúteos</option><option>Panturrilhas</option><option>Corpo inteiro</option><option>Cardiorrespiratório</option></select>
+<label for="modality">Modalidade</label>
+<select id="modality"><option>Musculação</option><option>Funcional</option><option>Cardio</option><option>Mobilidade</option><option>Alongamento</option><option>Treinamento combinado</option><option>Outro</option></select>
+<label for="description">Orientações de execução</label><textarea id="description" maxlength="500" placeholder="Descreva posição inicial, movimento, respiração e cuidados."></textarea>
+<label for="videoFile">Arquivo de vídeo</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*">
+<div class="preview" id="preview"><div class="empty">A pré-visualização do vídeo aparecerá aqui.</div></div>
+<div class="actions"><button class="primary" type="submit">Salvar exercício nesta demonstração</button><button class="secondary" type="reset" id="resetBtn">Limpar</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Exercícios cadastrados <span id="count" class="tag">0</span></h2>
+<div class="filters"><input id="search" placeholder="Buscar exercício..."><select id="filterGroup"><option value="">Todos os grupos</option><option>Abdômen</option><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Quadríceps</option><option>Posterior de coxa</option><option>Glúteos</option><option>Panturrilhas</option><option>Corpo inteiro</option><option>Cardiorrespiratório</option></select></div>
+<div id="list" class="cards"><div class="empty-list">Nenhum exercício cadastrado. Use o formulário para adicionar o primeiro.</div></div>
+</section>
+</div>
+<footer>TRAVA390 · Protótipo de biblioteca de exercícios · Não substitui avaliação e orientação profissional.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let items=[],editing=null,selectedFile=null,previewUrl=null;
+function clearPreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}selectedFile=null;$('preview').innerHTML='<div class="empty">A pré-visualização do vídeo aparecerá aqui.</div>'}
+$('videoFile').addEventListener('change',e=>{clearPreview();const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('video/')){alert('Selecione um arquivo de vídeo.');e.target.value='';return}selectedFile=f;previewUrl=URL.createObjectURL(f);const v=document.createElement('video');v.src=previewUrl;v.controls=true;v.playsInline=true;$('preview').replaceChildren(v)});
+$('exerciseForm').addEventListener('submit',e=>{e.preventDefault();const old=editing===null?null:items.find(x=>x.id===editing);const item={id:editing||crypto.randomUUID(),name:$('name').value.trim(),group:$('group').value,modality:$('modality').value,description:$('description').value.trim(),fileName:selectedFile?.name||old?.fileName||'',file:selectedFile||old?.file||null};if(!item.name)return;if(editing===null)items.unshift(item);else items=items.map(x=>x.id===editing?item:x);editing=null;$('exerciseForm').reset();clearPreview();$('formTitle').textContent='Adicionar exercício';render();});
+$('resetBtn').addEventListener('click',()=>{editing=null;setTimeout(()=>{clearPreview();$('formTitle').textContent='Adicionar exercício'},0)});
+function render(){const q=$('search').value.toLowerCase(),g=$('filterGroup').value;const data=items.filter(x=>(!g||x.group===g)&&(x.name.toLowerCase().includes(q)||x.description.toLowerCase().includes(q)));$('count').textContent=items.length;const list=$('list');list.innerHTML='';if(!data.length){list.innerHTML='<div class="empty-list">Nenhum exercício encontrado.</div>';return}data.forEach(x=>{const card=document.createElement('article');card.className='exercise';const thumb=document.createElement('div');thumb.className='thumb';if(x.file){const v=document.createElement('video');v.src=URL.createObjectURL(x.file);v.muted=true;v.playsInline=true;thumb.append(v)}else thumb.textContent='▶ Vídeo não anexado';const body=document.createElement('div');body.className='exercise-body';const h=document.createElement('h3');h.textContent=x.name;const tag=document.createElement('span');tag.className='tag';tag.textContent=x.group;const p=document.createElement('p');p.textContent=x.description||x.modality+(x.fileName?' · '+x.fileName:'');const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.className='secondary';edit.textContent='Editar';edit.onclick=()=>editItem(x.id);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir este exercício da demonstração?')){items=items.filter(y=>y.id!==x.id);render()}};actions.append(edit,del);body.append(h,tag,p,actions);card.append(thumb,body);list.append(card)})}
+function editItem(id){const x=items.find(y=>y.id===id);if(!x)return;editing=id;$('name').value=x.name;$('group').value=x.group;$('modality').value=x.modality;$('description').value=x.description;$('formTitle').textContent='Editar exercício';clearPreview();if(x.file){selectedFile=x.file;previewUrl=URL.createObjectURL(x.file);const v=document.createElement('video');v.src=previewUrl;v.controls=true;v.playsInline=true;$('preview').replaceChildren(v)}window.scrollTo({top:0,behavior:'smooth'})}
+$('search').addEventListener('input',render);$('filterGroup').addEventListener('change',render);
+</script>
+</body>
+</html>
